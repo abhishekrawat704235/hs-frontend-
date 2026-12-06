@@ -3,7 +3,7 @@
  * Handles all communications with the Node.js / Express backend.
  */
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://hs-backend-95wv.vercel.app/api').replace(/\/+$/, '');
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://hs-backend-95wv-fg8a4y2cz-abhishek-953f.vercel.app/api').replace(/\/+$/, '');
 
 export interface RegistrationPayload {
   studentName: string;
@@ -171,4 +171,5 @@ export const apiService = {
     return request(`/contact/${id}`, { method: 'DELETE' });
   },
 };
+
 
