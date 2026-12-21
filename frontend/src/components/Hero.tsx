@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Shield,
@@ -6,6 +6,8 @@ import {
   ChevronRight,
   CheckCircle2,
   Sparkles,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 
 interface HeroProps {
@@ -13,19 +15,55 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenTrial }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const toggleVideoSound = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const shouldUnmute = video.muted;
+    video.muted = !shouldUnmute;
+    setIsMuted(!shouldUnmute);
+    if (shouldUnmute) {
+      try {
+        await video.play();
+      } catch {
+        video.muted = true;
+        setIsMuted(true);
+      }
+    }
+  };
   return (
     <section className="relative bg-neutral-950 text-white overflow-hidden min-h-[90vh] flex items-center">
       {/* Background with Dark Martial Arts Theme & Overlay */}
       <div className="absolute inset-0 z-0">
-        <img
-          src={`${import.meta.env.BASE_URL}images/home/forntbg.png`}
-          alt="High Skill Taekwondo Training Dojang"
-          className="w-full h-full object-cover object-center opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/80 to-neutral-950/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent" />
+        <video
+          ref={videoRef}
+          className="w-full h-full object-cover object-center opacity-75"
+          autoPlay
+          muted={isMuted}
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src={`${import.meta.env.BASE_URL}videos/taekwondo-hero.mp4`} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/70 via-neutral-950/35 to-neutral-950/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-transparent to-neutral-950/10" />
       </div>
 
+      <button
+        type="button"
+        onClick={toggleVideoSound}
+        aria-label={isMuted ? "Turn video sound on" : "Mute video sound"}
+        aria-pressed={!isMuted}
+        className="absolute top-5 right-5 z-20 inline-flex items-center gap-2 rounded-full border border-white/25 bg-neutral-950/70 px-4 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition hover:bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-red-500"
+      >
+        {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4 text-red-400" />}
+        {isMuted ? "Sound off" : "Sound on"}
+      </button>
       {/* Decorative Red Glow */}
       <div className="absolute top-1/4 right-10 w-96 h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none" />
 
