@@ -20,9 +20,9 @@ export const Navbar: React.FC = () => {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-xs transition-all duration-200">
+    <header className="sticky top-0 z-50 bg-transparent backdrop-blur-none border-b-0 shadow-none sm:bg-white/95 sm:backdrop-blur-md sm:border-b sm:border-neutral-200 sm:shadow-xs transition-all duration-200">
       {/* Top micro bar for phone & affiliation */}
-      <div className="bg-neutral-950 text-neutral-300 text-xs py-1.5 px-4 sm:px-6">
+      <div className="bg-transparent sm:bg-neutral-950 text-neutral-300 text-xs py-1.5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1">
           <div className="flex items-center space-x-2">
             <span className="inline-block w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
@@ -51,7 +51,7 @@ export const Navbar: React.FC = () => {
 
       {/* Main navigation bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-14 sm:h-20">
           {/* Logo & Academy Name */}
           <Link
             to="/"
