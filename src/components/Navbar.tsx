@@ -18,10 +18,9 @@ export const Navbar: React.FC = () => {
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
-  const isHome = location.pathname === "/";
 
   return (
-    <header className={`${isHome ? "absolute inset-x-0 top-0 bg-transparent border-b-0 shadow-none" : "sticky top-0 bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-xs"} z-50 transition-all duration-200`}>
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-xs transition-all duration-200">
       {/* Top micro bar for phone & affiliation */}
       <div className="bg-neutral-950 text-neutral-300 text-xs py-1.5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1">
@@ -52,7 +51,7 @@ export const Navbar: React.FC = () => {
 
       {/* Main navigation bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 sm:h-20">
+        <div className="flex items-center justify-between h-20">
           {/* Logo & Academy Name */}
           <Link
             to="/"
@@ -117,7 +116,7 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleMenu}
               type="button"
-              className={`${isHome ? "text-white hover:text-white hover:bg-white/10" : "text-neutral-700 hover:text-red-600 hover:bg-neutral-100"} p-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600`}
+              className="p-2.5 rounded-lg text-neutral-700 hover:text-red-600 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-red-600"
               aria-label="Toggle navigation menu"
             >
               {isOpen ? (
